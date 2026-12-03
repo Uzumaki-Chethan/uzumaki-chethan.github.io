@@ -6,68 +6,92 @@
     <title>CampusDesk — Chethan TD</title>
     <meta
       name="description"
-      content="Explore a MERN campus portal for complaints and lost-and-found, with a walkthrough of student, staff and administrator views."
+      content="A campus complaint and lost-and-found portal with traceable repairs and a dedicated view for each role."
     />
-    <meta name="theme-color" content="#f8f8f3" />
+    <meta name="theme-color" content="#101212" />
+    <meta property="og:type" content="website" />
     <meta property="og:title" content="CampusDesk — Chethan TD" />
     <meta
       property="og:description"
-      content="Explore a MERN campus portal for complaints and lost-and-found, with a walkthrough of student, staff and administrator views."
+      content="A campus complaint and lost-and-found portal with traceable repairs and a dedicated view for each role."
     />
-    <meta property="og:type" content="website" />
-    <link rel="icon" type="image/png" href="../assets/images/monogram.png" />
-    <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
-      href="../assets/fonts/dm-sans.woff2"
-      crossorigin
-    />
-    <link rel="stylesheet" href="../assets/style.css" />
-    <script defer src="../assets/scripts/site.js"></script>
-    <script defer src="../assets/scripts/campus.js"></script>
-    <link
-      rel="canonical"
-      href="https://uzumaki-chethan.github.io/projects/campusdesk.html"
+    <meta
+      property="og:image"
+      content="https://uzumaki-chethan.github.io/assets/images/campus-preview.jpg"
     />
     <meta
       property="og:url"
       content="https://uzumaki-chethan.github.io/projects/campusdesk.html"
     />
-    <meta
-      property="og:image"
-      content="https://uzumaki-chethan.github.io/assets/images/campus-cover.webp"
-    />
     <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="canonical"
+      href="https://uzumaki-chethan.github.io/projects/campusdesk.html"
+    />
+    <link rel="icon" href="../assets/images/monogram.png" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="../assets/fonts/barlow-condensed.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../assets/style.css?v=street-1" />
+    <script defer src="../assets/scripts/site.js?v=street-1"></script>
+    <script defer src="../assets/scripts/campus.js?v=street-1"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="header">
-      <div class="wrap header-inner">
+      <div class="wrap mast">
         <a class="brand" href="../index.html" aria-label="Chethan TD home"
-          ><span class="monogram">ct.</span><span>Chethan TD</span></a
+          ><i class="mark" aria-hidden="true"><b></b><b></b><b></b></i>Chethan
+          TD<span class="brand-stop">.</span></a
         >
-        <nav aria-label="Main navigation">
+        <nav id="site-nav" aria-label="Main navigation">
           <a href="../index.html#work">Work</a
           ><a href="../index.html#experience">Experience</a
-          ><a href="../index.html#about">About</a>
+          ><a href="../index.html#about">About</a
+          ><a href="../index.html#contact">Contact</a>
         </nav>
-        <a class="head-contact" href="../index.html#contact"
-          ><svg
-            aria-hidden="true"
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+        <div class="head-actions">
+          <a class="resume" href="../assets/chethan-td-resume.pdf" download
+            ><svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />
+            </svg>
+            Résumé</a
+          ><button
+            type="button"
+            class="menu-toggle"
+            aria-controls="site-nav"
+            aria-expanded="false"
+            aria-label="Open navigation"
           >
-            <rect x="3" y="5" width="18" height="14" rx="2" />
-            <path d="m4 7 8 6 8-6" /></svg
-          ><span>Get in touch</span></a
-        >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 7h18M3 12h13M3 17h18" />
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
     <main id="main" class="wrap case">
@@ -124,14 +148,26 @@
         </div>
       </header>
       <figure class="case-art">
-        <img
-          src="../assets/images/campus-cover.webp"
-          alt="CampusDesk admin analytics and student dashboard screens"
-          width="1120"
-          height="624"
-        />
+        <div class="counter-scene">
+          <img
+            class="counter-bg"
+            src="../assets/images/campus-counter.webp"
+            alt="Laptop on an orange campus lost-and-found counter beside a set of keys"
+            loading="lazy"
+            width="1672"
+            height="941"
+          /><img
+            class="counter-display"
+            src="../assets/images/campus-student.webp"
+            alt="The actual CampusDesk student dashboard, shown on the laptop"
+            loading="lazy"
+            width="1440"
+            height="900"
+          />
+        </div>
         <figcaption>
-          Student and admin views from the running app, using sample records.
+          The CampusDesk student dashboard with sample records, composited into
+          an illustrated setting.
         </figcaption>
       </figure>
       <section class="case-section">
@@ -210,25 +246,25 @@
     </main>
     <footer id="contact">
       <div class="wrap">
-        <div class="contact-body">
+        <div class="foot-body">
           <div>
-            <p class="eyebrow">Contact</p>
-            <h2>Let’s <em>talk.</em></h2>
+            <div class="kicker">Get in touch</div>
+            <h2>SAY HELLO<span>.</span></h2>
           </div>
-          <div class="contact-info">
+          <div class="foot-contact">
             <a class="contact-email" href="mailto:chethantd03@gmail.com"
               >chethantd03@gmail.com</a
             ><button class="copy" type="button">
               <svg
-                aria-hidden="true"
                 width="18"
                 height="18"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="1.6"
+                stroke-width="1.7"
                 stroke-linecap="round"
                 stroke-linejoin="round"
+                aria-hidden="true"
               >
                 <rect x="8" y="8" width="12" height="13" rx="2" />
                 <path d="M16 8V3H3v13h5" /></svg

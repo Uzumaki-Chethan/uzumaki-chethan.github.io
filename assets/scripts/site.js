@@ -1,3 +1,46 @@
+document.documentElement.classList.add("js");
+const menuButton = document.querySelector(".menu-toggle");
+const nav = document.querySelector("#site-nav");
+function setMenu(open) {
+  nav.classList.toggle("open", open);
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.setAttribute(
+    "aria-label",
+    open ? "Close navigation" : "Open navigation",
+  );
+}
+menuButton.addEventListener("click", () =>
+  setMenu(!nav.classList.contains("open")),
+);
+nav.addEventListener("click", () => setMenu(false));
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && nav.classList.contains("open")) {
+    setMenu(false);
+    menuButton.focus();
+  }
+});
+const hero = document.querySelector(".hero");
+if (
+  hero &&
+  matchMedia("(pointer:fine) and (prefers-reduced-motion:no-preference)")
+    .matches
+) {
+  hero.addEventListener("pointermove", (event) => {
+    const r = hero.getBoundingClientRect();
+    hero.style.setProperty(
+      "--pan-x",
+      ((event.clientX - r.left - r.width / 2) / r.width) * 7 + "px",
+    );
+    hero.style.setProperty(
+      "--pan-y",
+      ((event.clientY - r.top - r.height / 2) / r.height) * 5 + "px",
+    );
+  });
+  hero.addEventListener("pointerleave", () => {
+    hero.style.removeProperty("--pan-x");
+    hero.style.removeProperty("--pan-y");
+  });
+}
 const copyButton = document.querySelector(".copy");
 const copyLabel = copyButton.querySelector("span");
 const statusText = document.querySelector("#copy-status");
