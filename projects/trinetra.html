@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trinetra — Chethan TD</title>
+    <meta
+      name="description"
+      content="Explore Chethan’s simulation work and compare 13 measured traffic scenarios in a SUMO digital twin."
+    />
+    <meta name="theme-color" content="#f8f8f3" />
+    <meta property="og:title" content="Trinetra — Chethan TD" />
+    <meta
+      property="og:description"
+      content="Explore Chethan’s simulation work and compare 13 measured traffic scenarios in a SUMO digital twin."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href="../assets/images/monogram.png" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="../assets/fonts/dm-sans.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../assets/style.css" />
+    <script defer src="../assets/scripts/site.js"></script>
+    <script defer src="../assets/scripts/benchmark.js"></script>
+    <link
+      rel="canonical"
+      href="https://uzumaki-chethan.github.io/projects/trinetra.html"
+    />
+    <meta
+      property="og:url"
+      content="https://uzumaki-chethan.github.io/projects/trinetra.html"
+    />
+    <meta
+      property="og:image"
+      content="https://uzumaki-chethan.github.io/assets/images/trinetra-junction.webp"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../index.html" aria-label="Chethan TD home"
+          ><span class="monogram">ct.</span><span>Chethan TD</span></a
+        >
+        <nav aria-label="Main navigation">
+          <a href="../index.html#work">Work</a
+          ><a href="../index.html#experience">Experience</a
+          ><a href="../index.html#about">About</a>
+        </nav>
+        <a class="head-contact" href="../index.html#contact"
+          ><svg
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="m4 7 8 6 8-6" /></svg
+          ><span>Get in touch</span></a
+        >
+      </div>
+    </header>
+    <main id="main" class="wrap case">
+      <div class="crumb">
+        <a href="../index.html#work">Work</a><span>/</span>Trinetra
+      </div>
+      <header class="case-head">
+        <p class="eyebrow">
+          Traffic simulation · Team of four · June 2026 – present
+        </p>
+        <h1>Trinetra<em>.</em></h1>
+        <p class="case-lead">
+          Giving a traffic signal a short look ahead. A digital twin of one
+          four-way junction compares adaptive control with a vehicle-actuated
+          baseline.
+        </p>
+        <div class="case-links">
+          <a
+            class="button primary"
+            href="https://github.com/Uzumaki-Chethan/traffic-digital-twin"
+            ><svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M9 20c-4 .9-4-2-6-2m12 4v-3.4c0-1 .2-1.5-.5-2.2 3.3-.4 6.6-1.6 6.6-7A5.6 5.6 0 0 0 19.6 5c.2-1.1.2-2.3-.4-3.1 0 0-1.1-.3-3.6 1.3a12.5 12.5 0 0 0-6.5 0C6.6 1.6 5.4 2 5.4 2a5.2 5.2 0 0 0-.3 3.1 5.6 5.6 0 0 0-1.5 4.3c0 5.3 3.1 6.6 6.4 7-.6.5-.9 1.3-.9 2.2V22"
+              />
+            </svg>
+            Source code</a
+          ><a class="text-link" href="#benchmark">Explore benchmarks</a>
+        </div>
+      </header>
+      <figure class="case-art">
+        <img
+          src="../assets/images/trinetra-junction.webp"
+          alt="Isometric illustration of the four-way junction"
+          width="1120"
+          height="624"
+        />
+        <figcaption>
+          Illustration of the four-way junction modelled in SUMO.
+        </figcaption>
+      </figure>
+      <section class="case-section">
+        <div>
+          <p class="eyebrow">My contribution</p>
+          <h2>Inside the <em>junction.</em></h2>
+        </div>
+        <div class="case-content">
+          <p>
+            I owned the simulation track. I authored the 12-lane SUMO network
+            and 13 scenarios, including rush hour, rain and emergency traffic. I
+            built the Traffic Adapter that turns live TraCI readings into
+            immutable snapshots for the digital twin.
+          </p>
+          <p>
+            Our Random Forest forecasts lane counts and waiting times 15 seconds
+            ahead. A separate rule-based engine weighs those predictions and
+            decides whether to hold or switch the signal.
+          </p>
+          <p>
+            Batching vehicle subscriptions replaced repeated polling and brought
+            a full benchmark sweep down from about 75 minutes to six.
+          </p>
+          <ul class="chips">
+            <li>Python</li>
+            <li>SUMO / TraCI</li>
+            <li>scikit-learn</li>
+            <li>FastAPI</li>
+            <li>React</li>
+            <li>SQLite</li>
+          </ul>
+        </div>
+      </section>
+      <section class="case-section" id="benchmark">
+        <div>
+          <p class="eyebrow">Benchmark explorer</p>
+          <h2>Time spent <em>waiting.</em></h2>
+        </div>
+        <div class="case-content">
+          <p>
+            Two SUMO processes ran in lockstep with identical arrivals. Choose a
+            scenario to compare average waiting time in the project’s seed-1
+            benchmark.
+          </p>
+          <div class="benchmark">
+            <label for="scenario">Traffic scenario</label
+            ><select id="scenario">
+              <option>Light</option>
+              <option>Balanced</option>
+              <option selected>Normal day</option>
+              <option>Heavy</option>
+              <option>Extreme</option>
+              <option>Rush hour</option>
+              <option>North heavy</option>
+              <option>South heavy</option>
+              <option>East heavy</option>
+              <option>West heavy</option>
+              <option>Accident</option>
+              <option>Emergency</option>
+              <option>Rain</option>
+            </select>
+            <div id="bench-values" aria-live="polite" aria-atomic="true">
+              <div class="metric-delta">
+                <strong id="delta">86.2%</strong> less time waiting
+              </div>
+              <div class="bar-label">
+                Vehicle-actuated baseline <b id="base-value">26.1 s</b>
+              </div>
+              <div class="bar-track">
+                <i class="bar baseline" style="width: 100%"></i>
+              </div>
+              <div class="bar-label">Trinetra <b id="twin-value">3.6 s</b></div>
+              <div class="bar-track">
+                <i class="bar adaptive" style="width: 13.8%"></i>
+              </div>
+              <p class="sample">
+                <b id="served">682</b> vehicles completed each run.
+              </p>
+            </div>
+          </div>
+          <p class="note">
+            Across the 13 scenarios, mean waiting time fell 61.4%. The
+            controller was tuned on this scenario set. These results describe a
+            simulated junction and the project’s own baseline.
+          </p>
+          <noscript><p>Enable JavaScript to change the scenario.</p></noscript>
+        </div>
+      </section>
+      <div class="case-next">
+        <small>Next project</small
+        ><a href="campusdesk.html">CampusDesk<span>.</span></a>
+      </div>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <div class="contact-body">
+          <div>
+            <p class="eyebrow">Contact</p>
+            <h2>Let’s <em>talk.</em></h2>
+          </div>
+          <div class="contact-info">
+            <a class="contact-email" href="mailto:chethantd03@gmail.com"
+              >chethantd03@gmail.com</a
+            ><button class="copy" type="button">
+              <svg
+                aria-hidden="true"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="8" y="8" width="12" height="13" rx="2" />
+                <path d="M16 8V3H3v13h5" /></svg
+              ><span>Copy email</span></button
+            ><span class="sr" id="copy-status" role="status"></span>
+          </div>
+        </div>
+        <div class="footline">
+          <span>Chethan TD · Bengaluru, India</span>
+          <div>
+            <a href="https://github.com/Uzumaki-Chethan">GitHub</a
+            ><a href="https://www.linkedin.com/in/chethan-td2005/">LinkedIn</a
+            ><a href="../assets/chethan-td-resume.pdf" download>Résumé</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
